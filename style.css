@@ -1,12 +1,19 @@
 :root {
     --green: #1f3d36;
     --green-light: #2f6658;
+    --green-soft: #3a7d6e;
     --red: #c94a42;
+    --red-hover: #a83b35;
     --yellow: #e8b84a;
+    --yellow-soft: #f5d78a;
     --turquoise: #4db8a8;
-    --ink: #222;
-    --muted: #555;
-    --line: #d8e0db;
+    --turquoise-light: #6fd0c1;
+    --ink: #1a1a1a;
+    --muted: #5a6b66;
+    --line: #d0ddd8;
+    --bg-soft: #f4f9f7;
+    --bg-warm: #fff8f0;
+    --white: #ffffff;
 }
 
 * {
@@ -22,14 +29,13 @@ html {
 
 body {
     display: grid;
-    grid-template-columns: 220px 1fr;
+    grid-template-columns: 230px 1fr;
     min-height: 100vh;
     font-family: Georgia, "Times New Roman", serif;
     font-size: 17px;
     line-height: 1.65;
     color: var(--ink);
-    background: #fff;
-    /* Impide que Google Translate empuje la página hacia abajo */
+    background: var(--white);
     top: 0 !important;
     position: static !important;
     margin-top: 0 !important;
@@ -37,11 +43,12 @@ body {
 
 a {
     color: inherit;
+    transition: color 0.25s ease;
 }
 
 :focus-visible {
     outline: 2px solid var(--red);
-    outline-offset: 2px;
+    outline-offset: 3px;
 }
 
 .goog-te-banner-frame,
@@ -68,20 +75,22 @@ h1, h2, h3, p, li, label, td, a, span, .desc {
     height: 100vh;
     display: flex;
     flex-direction: column;
-    gap: 20px;
-    padding: 28px 18px;
-    background: var(--green);
+    gap: 22px;
+    padding: 32px 20px;
+    background: linear-gradient(180deg, var(--green) 0%, #16302b 100%);
     color: #fff;
     overflow-y: auto;
     overflow-x: hidden;
     min-width: 0;
+    box-shadow: 4px 0 24px rgba(0, 0, 0, 0.18);
 }
 
 .logo {
-    font-size: 21px;
+    font-size: 22px;
     font-weight: bold;
     line-height: 1.25;
     color: var(--yellow);
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
 }
 
 .logo::after {
@@ -89,15 +98,16 @@ h1, h2, h3, p, li, label, td, a, span, .desc {
     display: block;
     font-family: Arial, sans-serif;
     font-size: 9px;
-    letter-spacing: 1.5px;
-    color: var(--turquoise);
+    letter-spacing: 1.8px;
+    color: var(--turquoise-light);
     margin-top: 8px;
+    font-weight: 500;
 }
 
 .sidebar nav {
     display: flex;
     flex-direction: column;
-    gap: 5px;
+    gap: 4px;
     font-family: Arial, sans-serif;
     font-size: 14px;
     min-width: 0;
@@ -105,35 +115,42 @@ h1, h2, h3, p, li, label, td, a, span, .desc {
 
 .sidebar nav a {
     text-decoration: none;
-    padding: 7px 8px;
+    padding: 9px 12px;
     border-left: 3px solid transparent;
-    transition: background 0.2s, border-color 0.2s;
+    border-radius: 0 8px 8px 0;
+    transition: all 0.25s ease;
     display: block;
     min-width: 0;
     line-height: 1.35;
 }
 
 .sidebar nav a:hover {
-    background: rgba(255,255,255,0.08);
+    background: rgba(255, 255, 255, 0.12);
     border-left-color: var(--yellow);
+    color: var(--yellow-soft);
+    transform: translateX(3px);
 }
 
 .pedido-link {
     display: block;
     text-align: center;
-    padding: 10px 8px;
-    background: var(--yellow);
+    padding: 12px 10px;
+    background: linear-gradient(135deg, var(--yellow) 0%, #d4a83a 100%);
     color: var(--green);
     text-decoration: none;
-    border-radius: 6px;
+    border-radius: 8px;
     font-family: Arial, sans-serif;
     font-weight: bold;
     font-size: 14px;
     flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(232, 184, 74, 0.35);
+    transition: all 0.25s ease;
 }
 
 .pedido-link:hover {
-    background: #d4a83a;
+    background: linear-gradient(135deg, #f0c55a 0%, var(--yellow) 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(232, 184, 74, 0.45);
 }
 
 #google_translate_element {
@@ -154,10 +171,11 @@ h1, h2, h3, p, li, label, td, a, span, .desc {
     display: block;
     width: 100%;
     max-width: 100%;
-    padding: 6px;
+    padding: 7px;
     border: none;
-    border-radius: 4px;
+    border-radius: 6px;
     box-sizing: border-box;
+    background: rgba(255, 255, 255, 0.95);
 }
 
 .goog-te-gadget span {
@@ -175,15 +193,19 @@ h1, h2, h3, p, li, label, td, a, span, .desc {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 34px;
-    height: 34px;
+    width: 36px;
+    height: 36px;
     background: #fff;
     border-radius: 50%;
     flex-shrink: 0;
+    transition: all 0.25s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
 }
 
 .redes-sociales a:hover {
-    background: #e8f5f1;
+    background: var(--turquoise-light);
+    transform: translateY(-3px) scale(1.08);
+    box-shadow: 0 6px 14px rgba(77, 184, 168, 0.4);
 }
 
 .redes-sociales img {
@@ -203,7 +225,7 @@ main {
 }
 
 section {
-    padding: 55px 0;
+    padding: 60px 0;
     border-bottom: 1px solid var(--line);
     min-width: 0;
 }
@@ -222,12 +244,24 @@ h1 {
     margin-bottom: 16px;
     color: var(--green);
     line-height: 1.15;
+    letter-spacing: -0.5px;
 }
 
 h2 {
     font-size: clamp(22px, 2.8vw, 30px);
-    margin-bottom: 16px;
+    margin-bottom: 18px;
     color: var(--green);
+    position: relative;
+}
+
+h2::after {
+    content: "";
+    display: block;
+    width: 48px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--turquoise), var(--yellow));
+    margin-top: 10px;
+    border-radius: 2px;
 }
 
 h3 {
@@ -241,30 +275,34 @@ p {
 
 .button {
     display: inline-block;
-    padding: 10px 20px;
-    background: var(--red);
+    padding: 12px 24px;
+    background: linear-gradient(135deg, var(--red) 0%, var(--red-hover) 100%);
     color: #fff;
     border: none;
-    border-radius: 6px;
+    border-radius: 8px;
     font-size: 15px;
     font-weight: bold;
     text-decoration: none;
     cursor: pointer;
+    box-shadow: 0 4px 14px rgba(201, 74, 66, 0.35);
+    transition: all 0.25s ease;
 }
 
 .button:hover {
-    background: var(--green);
+    background: linear-gradient(135deg, var(--green-light) 0%, var(--green) 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(31, 61, 54, 0.3);
 }
 
 /* ========== Inicio ========== */
 #inicio {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 24px 36px;
+    gap: 28px 40px;
     align-items: center;
-    padding: 45px 0;
+    padding: 50px 0;
     border-bottom: none;
-    background: #f4f8f6;
+    background: linear-gradient(135deg, #f0f7f4 0%, #e8f4f0 50%, #f4f9f7 100%);
     margin: 0 calc(-1 * clamp(20px, 4vw, 55px));
     padding-left: clamp(20px, 4vw, 55px);
     padding-right: clamp(20px, 4vw, 55px);
@@ -286,15 +324,21 @@ p {
     max-width: 100%;
     height: 550px;
     object-fit: cover;
-    border-radius: 8px;
-    border: 4px solid #fff;
-    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    border-radius: 12px;
+    border: 5px solid #fff;
+    box-shadow: 0 12px 32px rgba(31, 61, 54, 0.18);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+#inicio img:hover {
+    transform: scale(1.02);
+    box-shadow: 0 16px 40px rgba(31, 61, 54, 0.25);
 }
 
 #inicio figcaption {
     font-size: 13px;
     color: var(--muted);
-    margin-top: 8px;
+    margin-top: 10px;
     text-align: right;
 }
 
@@ -302,16 +346,22 @@ p {
 .dos-columnas {
     display: grid;
     grid-template-columns: 1.1fr 0.9fr;
-    gap: 32px;
+    gap: 36px;
     align-items: center;
 }
 
 .dos-columnas img {
     width: 100%;
     max-width: 100%;
-    height: 260px;
+    height: 280px;
     object-fit: cover;
-    border-radius: 6px;
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    transition: transform 0.3s ease;
+}
+
+.dos-columnas img:hover {
+    transform: scale(1.03);
 }
 
 .dos-columnas p {
@@ -320,7 +370,7 @@ p {
 
 /* ========== Servicios ========== */
 #servicios {
-    background: #f7faf9;
+    background: linear-gradient(180deg, #f7faf9 0%, #eef6f3 100%);
     margin: 0 calc(-1 * clamp(20px, 4vw, 55px));
     padding-left: clamp(20px, 4vw, 55px);
     padding-right: clamp(20px, 4vw, 55px);
@@ -333,11 +383,13 @@ p {
 .lista-servicios li {
     display: grid;
     grid-template-columns: 120px 160px 1fr;
-    gap: 16px;
+    gap: 18px;
     align-items: center;
-    padding: 16px 0;
+    padding: 18px 12px;
     border-bottom: 1px solid var(--line);
+    border-radius: 8px;
     min-width: 0;
+    transition: all 0.25s ease;
 }
 
 .lista-servicios li:last-child {
@@ -345,15 +397,18 @@ p {
 }
 
 .lista-servicios li:hover {
-    background: rgba(77,184,168,0.08);
+    background: rgba(77, 184, 168, 0.1);
+    transform: translateX(4px);
+    box-shadow: 0 4px 16px rgba(77, 184, 168, 0.12);
 }
 
 .lista-servicios img {
     width: 120px;
     height: 85px;
     object-fit: cover;
-    border-radius: 6px;
+    border-radius: 8px;
     max-width: 100%;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
 }
 
 .lista-servicios h3 {
@@ -368,45 +423,71 @@ p {
 
 /* ========== Ventajas ========== */
 .ventajas {
-    background: var(--green);
+    background: linear-gradient(145deg, var(--green) 0%, #16302b 100%);
     color: #fff;
-    padding: 45px 28px;
-    border-radius: 8px;
-    margin: 35px 0;
+    padding: 50px 32px;
+    border-radius: 14px;
+    margin: 40px 0;
     border-bottom: none;
+    box-shadow: 0 12px 36px rgba(31, 61, 54, 0.25);
+    position: relative;
+    overflow: hidden;
+}
+
+.ventajas::before {
+    content: "";
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(77, 184, 168, 0.15) 0%, transparent 70%);
+    pointer-events: none;
 }
 
 .ventajas h2 {
     color: var(--yellow);
 }
 
+.ventajas h2::after {
+    background: linear-gradient(90deg, var(--yellow), var(--turquoise));
+}
+
 .ventajas p {
-    color: #e0ebe6;
+    color: #d4e6df;
 }
 
 .ventajas strong {
-    color: var(--yellow);
+    color: var(--yellow-soft);
 }
 
 .ventajas-imagenes {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-    margin-top: 22px;
+    gap: 14px;
+    margin-top: 26px;
 }
 
 .ventajas-imagenes img {
     width: 100%;
-    height: 130px;
+    height: 140px;
     object-fit: cover;
-    border-radius: 6px;
-    border: 2px solid rgba(255,255,255,0.35);
+    border-radius: 10px;
+    border: 2px solid rgba(255, 255, 255, 0.25);
     max-width: 100%;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.ventajas-imagenes img:hover {
+    transform: translateY(-4px);
+    border-color: var(--turquoise-light);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
 }
 
 /* ========== Tienda ========== */
 #tienda {
-    background: #fff8f0;
+    background: linear-gradient(180deg, #fff8f0 0%, #fff3e6 100%);
     margin: 0 calc(-1 * clamp(20px, 4vw, 55px));
     padding-left: clamp(20px, 4vw, 55px);
     padding-right: clamp(20px, 4vw, 55px);
@@ -415,28 +496,32 @@ p {
 .tabla-productos {
     width: 100%;
     border-collapse: collapse;
-    margin: 18px 0 22px;
+    margin: 20px 0 24px;
     background: #fff;
     table-layout: fixed;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
 }
 
 .tabla-productos td {
-    padding: 12px 8px;
-    border-bottom: 1px solid #e8ddd4;
+    padding: 14px 10px;
+    border-bottom: 1px solid #f0e6d9;
     vertical-align: middle;
     overflow-wrap: break-word;
 }
 
 .tabla-productos tr:hover {
-    background: #fff5e6;
+    background: #fff5e8;
 }
 
 .tabla-productos img {
     width: 75px;
     height: 55px;
     object-fit: cover;
-    border-radius: 4px;
+    border-radius: 6px;
     max-width: 100%;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
 }
 
 .tabla-productos .desc {
@@ -449,49 +534,55 @@ p {
     font-weight: bold;
     color: var(--red);
     white-space: nowrap;
+    font-size: 16px;
 }
 
 .tabla-productos input {
-    width: 17px;
-    height: 17px;
+    width: 18px;
+    height: 18px;
     accent-color: var(--green);
+    cursor: pointer;
 }
 
 form label.campo {
     display: block;
     font-size: 14px;
-    margin-bottom: 4px;
+    margin-bottom: 5px;
     font-family: Arial, sans-serif;
     font-weight: bold;
+    color: var(--green);
 }
 
 form input[type="text"],
 form input[type="email"] {
     width: 100%;
-    max-width: 340px;
-    padding: 9px 11px;
-    margin-bottom: 12px;
-    border: 1px solid #b0beb6;
-    border-radius: 4px;
+    max-width: 360px;
+    padding: 11px 14px;
+    margin-bottom: 14px;
+    border: 1.5px solid #b8c9c2;
+    border-radius: 8px;
     font: inherit;
     font-size: 15px;
+    transition: all 0.25s ease;
+    background: #fff;
 }
 
 form input:focus {
     border-color: var(--turquoise);
     outline: none;
+    box-shadow: 0 0 0 3px rgba(77, 184, 168, 0.2);
 }
 
 small {
     display: block;
-    margin-top: 10px;
+    margin-top: 12px;
     color: var(--muted);
     font-size: 13px;
 }
 
 /* ========== Contacto ========== */
 #contacto {
-    background: #f0f6f4;
+    background: linear-gradient(180deg, #f0f6f4 0%, #e6f0ed 100%);
     margin: 0 calc(-1 * clamp(20px, 4vw, 55px));
     padding-left: clamp(20px, 4vw, 55px);
     padding-right: clamp(20px, 4vw, 55px);
@@ -499,38 +590,40 @@ small {
 
 .contacto-grid {
     display: grid;
-    grid-template-columns: 190px 1fr;
-    gap: 24px;
+    grid-template-columns: 200px 1fr;
+    gap: 28px;
     align-items: center;
 }
 
 .contacto-grid > div {
-    padding: 16px;
+    padding: 20px;
     background: #fff;
-    border-left: 4px solid var(--red);
-    border-radius: 4px;
+    border-left: 5px solid var(--red);
+    border-radius: 8px;
+    box-shadow: 0 6px 18px rgba(0, 0, eso 0, 0.08);
 }
 
 .contacto-grid p {
-    margin-bottom: 6px;
+    margin-bottom: 8px;
     font-size: 14px;
 }
 
 iframe {
     width: 100%;
-    height: 260px;
-    border: 3px solid #fff;
-    border-radius: 6px;
+    height: 280px;
+    border: 4px solid #fff;
+    border-radius: 10px;
     max-width: 100%;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
 }
 
 /* ========== Footer ========== */
 footer {
-    padding: 22px clamp(20px, 4vw, 55px);
-    background: #142d28;
+    padding: 26px clamp(20px, 4vw, 55px);
+    background: linear-gradient(180deg, #142d28 0%, #0f231f 100%);
     color: #c8d6d0;
     font-size: 13px;
-    border-top: 3px solid var(--yellow);
+    border-top: 4px solid var(--yellow);
 }
 
 footer p {
@@ -541,7 +634,7 @@ footer p {
 /* ========== Responsive ========== */
 @media (max-width: 1000px) {
     body {
-        grid-template-columns: 190px 1fr;
+        grid-template-columns: 200px 1fr;
     }
 
     #inicio {
@@ -557,16 +650,16 @@ footer p {
     }
 
     #inicio figure {
-        margin-top: 14px;
+        margin-top: 16px;
     }
 
     #inicio img {
-        height: 280px;
+        height: 300px;
     }
 
     .lista-servicios li {
         grid-template-columns: 100px 130px 1fr;
-        gap: 12px;
+        gap: 14px;
     }
 
     .lista-servicios img {
@@ -587,9 +680,10 @@ footer p {
         flex-direction: row;
         flex-wrap: wrap;
         align-items: center;
-        gap: 10px 14px;
-        padding: 12px 5%;
+        gap: 12px 16px;
+        padding: 14px 5%;
         z-index: 100;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
     }
 
     .sidebar nav {
@@ -597,17 +691,24 @@ footer p {
         flex-direction: row;
         flex-wrap: wrap;
         width: 100%;
-        gap: 4px 6px;
+        gap: 4px 8px;
     }
 
     .sidebar nav a {
-        padding: 5px 7px;
+        padding: 6px 10px;
         font-size: 13px;
+        border-radius: 6px;
+        border-left: none;
+    }
+
+    .sidebar nav a:hover {
+        transform: none;
+        background: rgba(255, 255, 255, 0.15);
     }
 
     .pedido-link {
         margin-left: auto;
-        padding: 8px 12px;
+        padding: 9px 14px;
         font-size: 13px;
     }
 
@@ -634,11 +735,11 @@ footer p {
     .dos-columnas,
     .contacto-grid {
         grid-template-columns: 1fr;
-        gap: 16px;
+        gap: 20px;
     }
 
     .dos-columnas img {
-        height: 210px;
+        height: 220px;
     }
 
     .lista-servicios li {
@@ -654,17 +755,17 @@ footer p {
     }
 
     .ventajas {
-        padding: 30px 18px;
+        padding: 36px 22px;
     }
 
     footer {
-        padding: 18px 5%;
+        padding: 20px 5%;
     }
 }
 
 @media (max-width: 520px) {
     #inicio img {
-        height: 200px;
+        height: 210px;
     }
 
     .ventajas-imagenes {
@@ -672,7 +773,7 @@ footer p {
     }
 
     .ventajas-imagenes img {
-        height: 150px;
+        height: 160px;
     }
 
     .lista-servicios li {
@@ -681,7 +782,7 @@ footer p {
 
     .lista-servicios img {
         width: 100%;
-        height: 150px;
+        height: 160px;
         grid-row: auto;
     }
 
@@ -690,13 +791,13 @@ footer p {
     }
 
     .tabla-productos td {
-        padding: 8px 3px;
+        padding: 10px 4px;
         font-size: 12px;
     }
 
     .tabla-productos img {
-        width: 46px;
-        height: 36px;
+        width: 48px;
+        height: 38px;
     }
 
     .tabla-productos .desc {
@@ -704,7 +805,7 @@ footer p {
     }
 
     .tabla-productos .precio {
-        font-size: 12px;
+        font-size: 13px;
         white-space: normal;
     }
 }
