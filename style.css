@@ -22,6 +22,8 @@
 html {
     scroll-behavior: smooth;
     scroll-padding-top: 25px;
+    overflow-x: clip;
+    width: 100%;
 }
 
 body {
@@ -32,6 +34,9 @@ body {
     line-height: 1.7;
     color: var(--ink);
     background: #fff;
+    top: 0 !important;
+    margin-top: 0 !important;    
+    overflow-x: clip !important;
 }
 
 a {
@@ -138,6 +143,12 @@ a {
 .goog-te-gadget span {
     display: none;
 }
+iframe.goog-te-banner-frame,
+.goog-te-banner-frame,
+.goog-te-balloon-frame {
+    display: none !important;
+}
+
 
 /* CONTENIDO GENERAL */
 
@@ -812,3 +823,120 @@ section {
         font-size: 19px;
     }
 }
+
+
+/* AJUSTES FINALES: PANTALLA COMPLETA, SIDEBAR Y TRADUCTOR */
+html, body { width:100%; min-height:100%; margin:0; }
+html { scroll-padding-top:20px; }
+body {
+    display:grid;
+    grid-template-columns:230px minmax(0, 1fr);
+    min-height:100vh;
+    overflow-x:hidden;
+    top:0 !important;
+}
+.contenido { width:100%; min-width:0; }
+main { width:100%; max-width:none; margin:0; padding:30px clamp(20px, 4vw, 65px); min-width:0; }
+section { width:100%; min-width:0; box-sizing:border-box; overflow-wrap:anywhere; }
+#inicio { position:relative; isolation:isolate; }
+
+.sidebar {
+    position:sticky; top:0; align-self:start;
+    height:100vh; min-height:100vh; max-height:100vh;
+    overflow-y:auto; overflow-x:hidden;
+    display:flex; flex-direction:column; justify-content:flex-start;
+    gap:18px; z-index:1000;
+}
+.sidebar nav { width:100%; min-width:0; }
+.sidebar nav a {
+    display:block; max-width:100%; min-width:0;
+    line-height:1.4; white-space:normal;
+    overflow-wrap:anywhere; word-break:normal;
+}
+.sidebar .pedido-link { margin-top:4px; flex-shrink:0; overflow-wrap:anywhere; }
+.redes-sociales {
+    display:flex; justify-content:flex-start; align-items:center;
+    flex-wrap:wrap; gap:12px; margin-top:4px;
+}
+.redes-sociales a { flex:0 0 38px; }
+.redes-sociales img { display:block; width:21px; height:21px; object-fit:contain; }
+
+#google_translate_element { width:100%; max-width:100%; min-width:0; overflow:visible; font-size:12px; }
+.goog-te-gadget {
+    max-width:100%; white-space:normal !important;
+    font-family:Arial,sans-serif !important; color:white !important;
+    font-size:12px !important;
+}
+.goog-te-gadget select {
+    display:block; width:100%; max-width:100%; min-width:0;
+    padding:7px; box-sizing:border-box; white-space:normal;
+}
+.goog-te-banner-frame.skiptranslate { display:none !important; }
+
+.contenido, main, h1, h2, h3, p, li, label, button, .tabla-productos td {
+    min-width:0; overflow-wrap:anywhere;
+}
+img, iframe { max-width:100%; }
+
+body > .skiptranslate {
+    display: none !important;
+}
+
+@media (max-width:1000px) and (min-width:801px) {
+    body { grid-template-columns:200px minmax(0,1fr); }
+    .sidebar { padding-left:18px; padding-right:18px; }
+    main { padding:25px 28px; }
+    .lista-servicios li { grid-template-columns:110px minmax(130px,.7fr) minmax(0,1fr); gap:14px; }
+    .lista-servicios li img { width:110px; }
+}
+
+@media (max-width:800px) {
+    body { display:block; width:100%; }
+    .sidebar {
+        position:sticky; top:0; width:100%; height:auto; min-height:0;
+        max-height:none; overflow:visible; flex-direction:row;
+        flex-wrap:wrap; align-items:center; gap:12px 16px;
+        padding:14px 5%; box-sizing:border-box;
+    }
+    .sidebar .logo { flex:1 1 130px; }
+    .sidebar nav {
+        order:3; display:flex; flex-direction:row; flex-wrap:wrap;
+        gap:5px 8px; width:100%;
+    }
+    .sidebar nav a {
+        width:auto; flex:1 1 auto; padding:6px 8px;
+        text-align:center; font-size:14px;
+    }
+    #google_translate_element { flex:1 1 130px; width:auto; }
+    .sidebar .pedido-link { flex:0 1 auto; margin:0; padding:9px 13px; }
+    .redes-sociales { flex:1 1 100%; order:4; justify-content:flex-start; margin-top:0; }
+    main { width:100%; padding:0 5%; }
+    section { padding:48px 0; }
+    #inicio { min-height:auto; padding:50px 0; grid-template-columns:minmax(0,1fr); }
+    #inicio h1, #inicio > p, #inicio > .button, #inicio figure { grid-column:1; grid-row:auto; }
+    #inicio figure { margin-top:18px; }
+    #inicio img { height:300px; }
+    .dos-columnas, .contacto-grid { grid-template-columns:minmax(0,1fr); gap:20px; }
+    .dos-columnas img { height:240px; }
+    .lista-servicios li { grid-template-columns:115px minmax(0,1fr); gap:12px; }
+    .lista-servicios li img { width:115px; height:90px; grid-row:span 2; }
+    .lista-servicios p { grid-column:2; }
+    .ventajas { padding:35px 22px; }
+    footer { padding:25px 5%; }
+    .tabla-productos { table-layout:fixed; }
+}
+@media (max-width:520px) {
+    .sidebar { gap:10px; }
+    .sidebar .logo { font-size:19px; }
+    #inicio img { height:230px; }
+    .ventajas-imagenes { grid-template-columns:1fr; }
+    .ventajas-imagenes img { height:180px; }
+    .lista-servicios li { grid-template-columns:minmax(0,1fr); }
+    .lista-servicios li img { width:100%; height:170px; grid-row:auto; }
+    .lista-servicios p { grid-column:1; }
+    .tabla-productos td { padding:8px 4px; font-size:13px; overflow-wrap:anywhere; }
+    .tabla-productos img { width:48px; height:42px; }
+    .tabla-productos .desc { font-size:11px; }
+    .tabla-productos .precio { font-size:12px; white-space:normal; }
+}
+
