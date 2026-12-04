@@ -1,18 +1,18 @@
 :root {
-    --green: #1f3d36;
-    --green-light: #2f6658;
-    --green-soft: #3a7d6e;
-    --red: #c94a42;
-    --red-hover: #a83b35;
-    --yellow: #e8b84a;
-    --yellow-soft: #f5d78a;
-    --turquoise: #4db8a8;
-    --turquoise-light: #6fd0c1;
-    --ink: #1a1a1a;
-    --muted: #5a6b66;
-    --line: #d0ddd8;
+    --green: #064A91;
+    --green-light: #0878B9;
+    --green-soft: #159EAA;
+    --red: #0877C9;
+    --red-hover: #07599D;
+    --yellow: #21B8B0;
+    --yellow-soft: #A6E9E1;
+    --turquoise: #20B7B0;
+    --turquoise-light: #79DDD4;
+    --ink: #1B2B3A;
+    --muted: #526776;
+    --line: #D5E4EC;
     --bg-soft: #f4f9f7;
-    --bg-warm: #fff8f0;
+    --bg-warm: #F0FAFA;
     --white: #ffffff;
 }
 
@@ -77,7 +77,7 @@ h1, h2, h3, p, li, label, td, a, span, .desc {
     flex-direction: column;
     gap: 22px;
     padding: 32px 20px;
-    background: linear-gradient(180deg, var(--green) 0%, #16302b 100%);
+    background: linear-gradient(180deg, var(--green) 0%, #07356C 100%);
     color: #fff;
     overflow-y: auto;
     overflow-x: hidden;
@@ -135,7 +135,7 @@ h1, h2, h3, p, li, label, td, a, span, .desc {
     display: block;
     text-align: center;
     padding: 12px 10px;
-    background: linear-gradient(135deg, var(--yellow) 0%, #d4a83a 100%);
+    background: linear-gradient(135deg, var(--yellow) 0%, #159C9C 100%);
     color: var(--green);
     text-decoration: none;
     border-radius: 8px;
@@ -148,7 +148,7 @@ h1, h2, h3, p, li, label, td, a, span, .desc {
 }
 
 .pedido-link:hover {
-    background: linear-gradient(135deg, #f0c55a 0%, var(--yellow) 100%);
+    background: linear-gradient(135deg, #53D0C6 0%, var(--yellow) 100%);
     transform: translateY(-2px);
     box-shadow: 0 6px 16px rgba(232, 184, 74, 0.45);
 }
@@ -302,7 +302,7 @@ p {
     align-items: center;
     padding: 50px 0;
     border-bottom: none;
-    background: linear-gradient(135deg, #f0f7f4 0%, #e8f4f0 50%, #f4f9f7 100%);
+    background: linear-gradient(135deg, #EDF6FC 0%, #E8F7F7 50%, #f4f9f7 100%);
     margin: 0 calc(-1 * clamp(20px, 4vw, 55px));
     padding-left: clamp(20px, 4vw, 55px);
     padding-right: clamp(20px, 4vw, 55px);
@@ -370,7 +370,7 @@ p {
 
 /* ========== Servicios ========== */
 #servicios {
-    background: linear-gradient(180deg, #f7faf9 0%, #eef6f3 100%);
+    background: linear-gradient(180deg, #F5FAFD 0%, #EAF6FA 100%);
     margin: 0 calc(-1 * clamp(20px, 4vw, 55px));
     padding-left: clamp(20px, 4vw, 55px);
     padding-right: clamp(20px, 4vw, 55px);
@@ -423,7 +423,7 @@ p {
 
 /* ========== Ventajas ========== */
 .ventajas {
-    background: linear-gradient(145deg, var(--green) 0%, #16302b 100%);
+    background: linear-gradient(145deg, var(--green) 0%, #07356C 100%);
     color: #fff;
     padding: 50px 32px;
     border-radius: 14px;
@@ -454,7 +454,7 @@ p {
 }
 
 .ventajas p {
-    color: #d4e6df;
+    color: #D6EAF1;
 }
 
 .ventajas strong {
@@ -487,7 +487,7 @@ p {
 
 /* ========== Tienda ========== */
 #tienda {
-    background: linear-gradient(180deg, #fff8f0 0%, #fff3e6 100%);
+    background: linear-gradient(180deg, #F0FAFA 0%, #E8F7F8 100%);
     margin: 0 calc(-1 * clamp(20px, 4vw, 55px));
     padding-left: clamp(20px, 4vw, 55px);
     padding-right: clamp(20px, 4vw, 55px);
@@ -506,13 +506,13 @@ p {
 
 .tabla-productos td {
     padding: 14px 10px;
-    border-bottom: 1px solid #f0e6d9;
+    border-bottom: 1px solid #DCECEF;
     vertical-align: middle;
     overflow-wrap: break-word;
 }
 
 .tabla-productos tr:hover {
-    background: #fff5e8;
+    background: #EAF8F9;
 }
 
 .tabla-productos img {
@@ -559,7 +559,7 @@ form input[type="email"] {
     max-width: 360px;
     padding: 11px 14px;
     margin-bottom: 14px;
-    border: 1.5px solid #b8c9c2;
+    border: 1.5px solid #B8D2DE;
     border-radius: 8px;
     font: inherit;
     font-size: 15px;
@@ -582,7 +582,7 @@ small {
 
 /* ========== Contacto ========== */
 #contacto {
-    background: linear-gradient(180deg, #f0f6f4 0%, #e6f0ed 100%);
+    background: linear-gradient(180deg, #F0F8FC 0%, #E4F3F7 100%);
     margin: 0 calc(-1 * clamp(20px, 4vw, 55px));
     padding-left: clamp(20px, 4vw, 55px);
     padding-right: clamp(20px, 4vw, 55px);
@@ -620,8 +620,8 @@ iframe {
 /* ========== Footer ========== */
 footer {
     padding: 26px clamp(20px, 4vw, 55px);
-    background: linear-gradient(180deg, #142d28 0%, #0f231f 100%);
-    color: #c8d6d0;
+    background: linear-gradient(180deg, #082F5C 0%, #061F40 100%);
+    color: #C8DDE8;
     font-size: 13px;
     border-top: 4px solid var(--yellow);
 }
