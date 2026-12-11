@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -8,6 +9,14 @@
 </head>
 <body>
 
+    <button class="hamburger" id="hamburger" aria-label="Abrir menú">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <div class="overlay" id="overlay"></div>
+
     <aside class="sidebar">
         <div class="logo">EduTech<br>Solutions</div>
 
@@ -15,13 +24,14 @@
             <a href="#inicio">Inicio</a>
             <a href="#nosotros">Nosotros</a>
             <a href="#servicios">Servicios</a>
+            <a href="#ventajas">Por qué elegirnos</a>
             <a href="#tienda">Tienda</a>
             <a href="#contacto">Contacto</a>
         </nav>
 
         <div id="google_translate_element"></div>
 
-        <a href="#tienda" class="pedido-link">Hacer un pedido</a>
+        <a href="#tienda" class="pedido-link">Hacer un pedido <span class="cart-icon">🛒</span></a>
 
         <div class="redes-sociales">
             <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
@@ -39,13 +49,38 @@
     <div class="contenido">
         <main>
 
+            <!-- INICIO -->
             <section id="inicio">
-                <h1>Plataformas de gestión para colegios e institutos</h1>
-                <p>
-                    Herramientas para organizar el centro, hablar con las familias
-                    y quitar trabajo administrativo al profesorado.
-                </p>
-                <a href="#servicios" class="button">Ver servicios</a>
+                <div class="inicio-texto">
+                    <h1>Plataformas de gestión para colegios e institutos</h1>
+
+                    <p>
+                        Herramientas pensadas para organizar el centro educativo,
+                        mejorar la comunicación con las familias y reducir
+                        significativamente el trabajo administrativo del profesorado.
+                    </p>
+
+                    <p>
+                        Con EduTech Solutions digitalizas la gestión académica,
+                        centralizas la información y ganas tiempo para lo que
+                        realmente importa: la enseñanza.
+                    </p>
+
+                    <p>
+                        Nuestra plataforma reúne diferentes herramientas en un mismo lugar
+                        para facilitar el trabajo diario de los centros. Así, profesores,
+                        alumnos y familias pueden acceder a la información que necesitan
+                        de una forma más rápida y sencilla.
+                    </p>
+
+                    <p>
+                        Queremos que la tecnología sea una ayuda y no una complicación.
+                        Por eso apostamos por soluciones fáciles de utilizar, prácticas
+                        y adaptadas a las necesidades de cada institución educativa.
+                    </p>
+
+                    <a href="#servicios" class="button">Ver servicios</a>
+                </div>
 
                 <figure>
                     <img src="Captura de pantalla 2026-11-17 163812.png" alt="Aula con tecnología">
@@ -53,78 +88,201 @@
                 </figure>
             </section>
 
+            <!-- NOSOTROS -->
             <section id="nosotros">
                 <h2>Sobre EduTech Solutions</h2>
+
                 <div class="dos-columnas">
                     <div>
                         <p>
-                            Somos una empresa que desarrolla plataformas de gestión
-                            académica y herramientas de aprendizaje.
+                            Somos una empresa especializada en el desarrollo de
+                            plataformas de gestión académica y herramientas de
+                            aprendizaje digital para centros educativos.
                         </p>
+
                         <p>
                             Ayudamos a colegios e institutos a organizarse mejor,
                             facilitar la comunicación entre profesores, alumnos y
-                            familias, y reducir el papeleo.
+                            familias, y reducir el exceso de papeleo.
+                        </p>
+
+                        <p>
+                            Nuestro equipo está formado por educadores,
+                            desarrolladores y diseñadores que entienden las
+                            necesidades reales de un centro educativo del siglo XXI.
+                        </p>
+
+                        <p>
+                            Creemos que la tecnología debe simplificar, no
+                            complicar. Por eso nuestras soluciones son intuitivas,
+                            seguras y pensadas para el día a día del profesorado.
+                        </p>
+
+                        <p>
+                            Trabajamos para ofrecer herramientas que se adapten a
+                            diferentes tipos de centros, teniendo en cuenta sus
+                            recursos, su organización y las necesidades de sus usuarios.
+                        </p>
+
+                        <p>
+                            También damos importancia a la facilidad de uso y al
+                            acompañamiento durante la implantación, para que el personal
+                            pueda acostumbrarse a las nuevas herramientas sin dificultades.
                         </p>
                     </div>
+
                     <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=900"
                          alt="Profesor en clase">
                 </div>
-            </section>
 
-            <section id="servicios">
-                <h2>Nuestros servicios</h2>
-                <ul class="lista-servicios">
-                    <li>
-                        <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=500"
-                             alt="Gestión académica">
-                        <h3>Gestión académica</h3>
-                        <p>Control de alumnos, profesores, horarios, asistencia y notas.</p>
-                    </li>
-                    <li>
-                        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=500"
-                             alt="Comunicación">
-                        <h3>Comunicación</h3>
-                        <p>Conectamos a profesores, alumnos y familias con herramientas digitales.</p>
-                    </li>
-                    <li>
-                        <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=500"
-                             alt="Aprendizaje">
-                        <h3>Aprendizaje interactivo</h3>
-                        <p>Herramientas para clases presenciales y online.</p>
-                    </li>
-                    <li>
-                        <img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=500"
-                             alt="Soporte técnico">
-                        <h3>Soporte técnico</h3>
-                        <p>Instalación, mantenimiento y ayuda cuando la necesitéis.</p>
-                    </li>
-                </ul>
-            </section>
+                <h3>Nuestro entorno de trabajo</h3>
 
-            <section class="ventajas">
-                <h2>¿Por qué elegirnos?</h2>
                 <p>
-                    Menos papel, porque casi todo pasa a digital.
-                    Más comunicación entre toda la comunidad educativa
-                    y mejor organización, con la información en un solo sitio.
+                    La educación está cambiando y los centros necesitan adaptarse a nuevas
+                    formas de enseñar, aprender y comunicarse. Por eso queremos contribuir
+                    a crear espacios educativos más modernos, organizados y conectados.
                 </p>
-                <p>
-                    Y se puede trabajar desde cualquier lugar.
-                </p>
-                <div class="ventajas-imagenes">
-                    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600"
-                         alt="Estudiantes trabajando">
-                    <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600"
-                         alt="Trabajo con tecnología">
-                    <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=600"
-                         alt="Aula">
+
+                <div class="nosotros-imagenes">
+                    <img src="https://culturacientifica.com/app/uploads/2016/07/universdad.jpg" alt="Estudiantes en clase">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTmbRHzwlXs3jzOjkzLe5P3yscBqnrunOMJv0oFlDqbO-56RVWWenI6_ds&s=10" alt="Trabajo en equipo">
+                    <img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=700" alt="Tecnología educativa">
                 </div>
             </section>
 
+            <!-- SERVICIOS -->
+
+<!-- SERVICIOS -->
+<section id="servicios">
+    <h2>Nuestros servicios</h2>
+
+    <p style="margin-bottom: 28px; color: var(--muted);">
+        Ofrecemos diferentes soluciones digitales para facilitar el trabajo
+        de colegios e institutos. Nuestras herramientas ayudan a mejorar
+        la organización, la comunicación y el aprendizaje.
+    </p>
+
+    <ul class="lista-servicios">
+        <li>
+            <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=500"
+                 alt="Gestión académica">
+            <h3>Gestión académica</h3>
+            <p>
+                Permite organizar los datos de alumnos y profesores,
+                controlar las notas, gestionar horarios y consultar
+                las faltas de asistencia desde un mismo lugar.
+            </p>
+        </li>
+
+        <li>
+            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=500"
+                 alt="Comunicación">
+            <h3>Comunicación</h3>
+            <p>
+                Facilita el contacto entre profesores, alumnos y familias
+                mediante mensajes, avisos y notificaciones sobre las
+                actividades y novedades del centro.
+            </p>
+        </li>
+
+        <li>
+            <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=500"
+                 alt="Aprendizaje interactivo">
+            <h3>Aprendizaje interactivo</h3>
+            <p>
+                Ofrece recursos digitales, actividades y materiales
+                educativos que complementan las clases y ayudan
+                al alumnado a seguir su aprendizaje.
+            </p>
+        </li>
+
+        <li>
+            <img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=500"
+                 alt="Soporte técnico">
+            <h3>Soporte técnico</h3>
+            <p>
+                Ayudamos con la instalación y configuración de las
+                plataformas, ofrecemos formación al personal y
+                resolvemos las dudas que puedan surgir.
+            </p>
+        </li>
+    </ul>
+</section>
+
+
+            <!-- VENTAJAS -->
+            <section class="ventajas" id="ventajas">
+                <h2>¿Por qué elegirnos?</h2>
+
+                <p>
+                    Apostamos por una gestión educativa más simple, eficiente y
+                    cercana. Nuestras plataformas reducen el uso de papel,
+                    mejoran la comunicación entre toda la comunidad educativa
+                    y centralizan la información en un único lugar seguro.
+                </p>
+
+                <p>
+                    Sabemos que el tiempo es importante en un centro educativo.
+                    Por eso buscamos reducir las tareas repetitivas y facilitar
+                    el acceso a los datos que necesitan profesores y responsables.
+                </p>
+
+                <ul class="ventajas-lista">
+                    <li>Menos burocracia y papeleo</li>
+                    <li>Comunicación directa con las familias</li>
+                    <li>Información centralizada y segura</li>
+                    <li>Acceso desde cualquier dispositivo</li>
+                    <li>Interfaz intuitiva y fácil de usar</li>
+                    <li>Soporte técnico cercano y rápido</li>
+                </ul>
+
+                <p>
+                    Además, nuestras soluciones permiten organizar mejor el trabajo,
+                    compartir información de forma más sencilla y tener los recursos
+                    educativos disponibles cuando se necesitan.
+                </p>
+
+                <p>
+                    <strong>Menos burocracia. Más tiempo para enseñar.</strong>
+                </p>
+
+                <div class="ventajas-imagenes">
+                    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600" alt="Estudiantes trabajando">
+                    <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600" alt="Trabajo con tecnología">
+                    <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=600" alt="Aula moderna">
+                </div>
+
+                <h3>Una herramienta para el día a día</h3>
+
+                <p>
+                    Nuestro objetivo es que cada persona pueda utilizar la tecnología
+                    de manera sencilla, independientemente de sus conocimientos técnicos.
+                    Queremos facilitar el trabajo de los centros y ayudarles a aprovechar
+                    mejor sus recursos.
+                </p>
+            </section>
+
+            <!-- TIENDA -->
             <section id="tienda">
                 <h2>Tienda</h2>
-                <p>Marca lo que te interese y envíanos el pedido.</p>
+
+                <p>
+                    Elige las herramientas que mejor se adapten a las
+                    necesidades de tu centro. Marca los productos que te
+                    interesen y envíanos el pedido. Nos pondremos en contacto
+                    contigo para personalizar la solución.
+                </p>
+
+                <p style="margin-bottom: 18px; color: var(--muted);">
+                    Todos los precios son orientativos por alumno y año.
+                </p>
+
+                <p>
+                    Puedes seleccionar uno o varios productos según lo que necesite
+                    tu institución. Nuestro equipo revisará la solicitud y podrá
+                    ofrecerte más información sobre las características de cada
+                    herramienta y su puesta en funcionamiento.
+                </p>
 
                 <form action="mailto:info@edutechsolutions.es" method="post" enctype="text/plain">
                     <table class="tabla-productos">
@@ -133,40 +291,39 @@
                                 <input type="checkbox" name="Pedido" value="EduManager" id="p1" aria-label="EduManager">
                             </td>
                             <td>
-                                <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?w=300"
-                                     alt="EduManager">
+                                <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?w=300" alt="EduManager">
                             </td>
                             <td>
                                 <label for="p1"><strong>EduManager</strong></label><br>
-                                <span class="desc">Plataforma de gestión académica.</span>
+                                <span class="desc">Plataforma completa de gestión académica: alumnos, notas, horarios y asistencia.</span>
                             </td>
                             <td class="precio">49 € / Alumno</td>
                         </tr>
+
                         <tr>
                             <td>
                                 <input type="checkbox" name="Pedido" value="EduClass" id="p2" aria-label="EduClass">
                             </td>
                             <td>
-                                <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=300"
-                                     alt="EduClass">
+                                <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=300" alt="EduClass">
                             </td>
                             <td>
                                 <label for="p2"><strong>EduClass</strong></label><br>
-                                <span class="desc">Herramienta de aprendizaje interactivo.</span>
+                                <span class="desc">Herramienta de aprendizaje interactivo para clases presenciales y online.</span>
                             </td>
                             <td class="precio">29 € / Alumno</td>
                         </tr>
+
                         <tr>
                             <td>
                                 <input type="checkbox" name="Pedido" value="EduConnect" id="p3" aria-label="EduConnect">
                             </td>
                             <td>
-                                <img src="https://images.unsplash.com/photo-1516321497487-e288fb19713f?w=300"
-                                     alt="EduConnect">
+                                <img src="https://images.unsplash.com/photo-1516321497487-e288fb19713f?w=300" alt="EduConnect">
                             </td>
                             <td>
                                 <label for="p3"><strong>EduConnect</strong></label><br>
-                                <span class="desc">Comunicación entre centros y familias.</span>
+                                <span class="desc">Comunicación fluida entre el centro, el profesorado y las familias.</span>
                             </td>
                             <td class="precio">19 € / Alumno</td>
                         </tr>
@@ -179,19 +336,51 @@
                     <input type="email" id="correo" name="Correo" required>
 
                     <button type="submit" class="button">Enviar pedido</button>
+
                     <small>Demostración: no se realizan pagos reales.</small>
                 </form>
+
+                <p>
+                    Si tienes dudas antes de realizar un pedido, puedes ponerte en
+                    contacto con nosotros. Te ayudaremos a elegir las herramientas
+                    que mejor encajen con las necesidades de tu centro.
+                </p>
             </section>
 
+            <!-- CONTACTO -->
             <section id="contacto">
                 <h2>Contacto</h2>
+
+                <p style="margin-bottom: 28px; color: var(--muted);">
+                    ¿Tienes dudas o quieres una demostración personalizada?
+                    Estamos aquí para ayudarte.
+                </p>
+
+                <p>
+                    Si quieres conocer mejor nuestras plataformas, recibir información
+                    sobre nuestros servicios o resolver alguna consulta, puedes
+                    contactar con nuestro equipo a través de los siguientes datos.
+                </p>
+
                 <div class="contacto-grid">
                     <div>
                         <p><strong>EduTech Solutions</strong></p>
                         <p>info@edutechsolutions.es</p>
+                        <p>+34 93 000 00 00</p>
                         <p>Barcelona, España</p>
-                        <p>Lunes a viernes, 9:00 – 17:00</p>
+                        <p>Lunes a viernes<br>9:00 – 17:00</p>
+
+                        <p style="margin-top: 14px; font-size: 13.5px; color: var(--muted);">
+                            Respondemos en menos de 24 horas laborables.
+                        </p>
+
+                        <p>
+                            Estaremos encantados de escuchar tus necesidades y
+                            explicarte cómo nuestras soluciones pueden ayudar
+                            a mejorar la organización de tu centro educativo.
+                        </p>
                     </div>
+
                     <iframe src="https://www.google.com/maps?q=Barcelona,España&output=embed"
                             loading="lazy"
                             title="Ubicación de EduTech Solutions">
@@ -202,6 +391,11 @@
         </main>
 
         <footer>
+            <p>
+                En EduTech Solutions trabajamos para facilitar la gestión
+                de los centros educativos mediante herramientas digitales.
+            </p>
+            <p><a href="#contacto">Contacta con EduTech Solutions</a></p>
             <p>© 2026 EduTech Solutions. Todos los derechos reservados.</p>
         </footer>
     </div>
@@ -215,7 +409,32 @@
             }, 'google_translate_element');
         }
     </script>
+
     <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+    <script>
+        const hamburger = document.getElementById('hamburger');
+        const sidebar = document.querySelector('.sidebar');
+        const overlay = document.getElementById('overlay');
+
+        function toggleMenu() {
+            hamburger.classList.toggle('active');
+            sidebar.classList.toggle('open');
+            overlay.classList.toggle('active');
+            document.body.style.overflow = sidebar.classList.contains('open') ? 'hidden' : '';
+        }
+
+        hamburger.addEventListener('click', toggleMenu);
+        overlay.addEventListener('click', toggleMenu);
+
+        document.querySelectorAll('.sidebar nav a, .pedido-link').forEach(link => {
+            link.addEventListener('click', () => {
+                if (sidebar.classList.contains('open')) {
+                    toggleMenu();
+                }
+            });
+        });
+    </script>
 
 </body>
 </html>
