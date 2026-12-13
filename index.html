@@ -151,8 +151,6 @@
             </section>
 
             <!-- SERVICIOS -->
-
-<!-- SERVICIOS -->
 <section id="servicios">
     <h2>Nuestros servicios</h2>
 
@@ -285,6 +283,7 @@
                 </p>
 
                 <form action="mailto:info@edutechsolutions.es" method="post" enctype="text/plain">
+                    <input type="hidden" name="Resumen del pedido" id="resumen-pedido">
                     <table class="tabla-productos">
                         <tr>
                             <td>
@@ -298,6 +297,7 @@
                                 <span class="desc">Plataforma completa de gestión académica: alumnos, notas, horarios y asistencia.</span>
                             </td>
                             <td class="precio">49 € / Alumno</td>
+                        <td class="cantidad-col"><label class="cantidad-label" for="cantidad-p1">Cantidad</label><input class="cantidad-producto" type="number" id="cantidad-p1" data-nombre="EduManager" data-precio="49" min="1" step="1" value="1" aria-label="Cantidad de EduManager"></td>
                         </tr>
 
                         <tr>
@@ -312,6 +312,7 @@
                                 <span class="desc">Herramienta de aprendizaje interactivo para clases presenciales y online.</span>
                             </td>
                             <td class="precio">29 € / Alumno</td>
+                        <td class="cantidad-col"><label class="cantidad-label" for="cantidad-p2">Cantidad</label><input class="cantidad-producto" type="number" id="cantidad-p2" data-nombre="EduClass" data-precio="29" min="1" step="1" value="1" aria-label="Cantidad de EduClass"></td>
                         </tr>
 
                         <tr>
@@ -326,8 +327,18 @@
                                 <span class="desc">Comunicación fluida entre el centro, el profesorado y las familias.</span>
                             </td>
                             <td class="precio">19 € / Alumno</td>
+                        <td class="cantidad-col"><label class="cantidad-label" for="cantidad-p3">Cantidad</label><input class="cantidad-producto" type="number" id="cantidad-p3" data-nombre="EduConnect" data-precio="19" min="1" step="1" value="1" aria-label="Cantidad de EduConnect"></td>
                         </tr>
                     </table>
+
+                    <div class="carrito">
+                        <h3>Tu carrito</h3>
+                        <p id="carrito-vacio">Todavía no has seleccionado ningún producto.</p>
+                        <ul id="carrito-productos"></ul>
+                        <p class="carrito-total">Total: <strong id="carrito-total">0 €</strong></p>
+                        <button type="button" class="button boton-vaciar" id="vaciar-carrito">Vaciar carrito</button>
+                    </div>
+
 
                     <label class="campo" for="centro">Nombre del centro</label>
                     <input type="text" id="centro" name="Centro" required>
@@ -434,6 +445,61 @@
                 }
             });
         });
+    </script>
+
+
+    <script>
+        const formulario = document.querySelector('#tienda form');
+        const productos = document.querySelectorAll('.tabla-productos tr');
+        const listaCarrito = document.getElementById('carrito-productos');
+        const totalCarrito = document.getElementById('carrito-total');
+        const resumenPedido = document.getElementById('resumen-pedido');
+
+        function actualizarCarrito() {
+            let total = 0;
+            const pedido = [];
+            listaCarrito.innerHTML = '';
+
+            productos.forEach(fila => {
+                const casilla = fila.querySelector('input[type="checkbox"]');
+                const cantidad = fila.querySelector('.cantidad-producto');
+                if (!casilla.checked) return;
+
+                const unidades = Math.max(1, Number(cantidad.value) || 1);
+                const subtotal = unidades * Number(cantidad.dataset.precio);
+                cantidad.value = unidades;
+                total += subtotal;
+                pedido.push(`${cantidad.dataset.nombre}: ${unidades} unidad(es) - ${subtotal} €`);
+
+                const item = document.createElement('li');
+                item.textContent = `${cantidad.dataset.nombre} x ${unidades} = ${subtotal} €`;
+                listaCarrito.appendChild(item);
+            });
+
+            document.getElementById('carrito-vacio').hidden = pedido.length > 0;
+            listaCarrito.hidden = pedido.length === 0;
+            totalCarrito.textContent = `${total} €`;
+            resumenPedido.value = pedido.length ? `${pedido.join(' | ')}. TOTAL: ${total} €` : '';
+        }
+
+        formulario.addEventListener('input', actualizarCarrito);
+        formulario.addEventListener('change', actualizarCarrito);
+
+        document.getElementById('vaciar-carrito').addEventListener('click', () => {
+            formulario.querySelectorAll('.tabla-productos input[type="checkbox"]').forEach(c => c.checked = false);
+            formulario.querySelectorAll('.cantidad-producto').forEach(c => c.value = 1);
+            actualizarCarrito();
+        });
+
+        formulario.addEventListener('submit', event => {
+            actualizarCarrito();
+            if (!resumenPedido.value) {
+                event.preventDefault();
+                alert('Selecciona al menos un producto.');
+            }
+        });
+
+        actualizarCarrito();
     </script>
 
 </body>
